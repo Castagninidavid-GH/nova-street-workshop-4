@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOVA STREET - Prototype e-commerce UI/UX réalisé dans le cadre du Workshop 4 GDU.">
+    <title>NOVA STREET — Workshop 4 GDU</title>
+
+    <script>
+        const isMobile = window.matchMedia("(max-width: 767px)").matches;
+        window.location.replace(
+            isMobile ? "./accueil_mobile/code.html" : "./accueil/code.html"
+        );
+    </script>
+</head>
+<body>
+    <h1>NOVA STREET</h1>
+    <p>Prototype e-commerce — Workshop 4 GDU</p>
+    <p>Sélectionnez votre version :</p>
+    <p><a href="./accueil/code.html">Version Desktop</a></p>
+    <p><a href="./accueil_mobile/code.html">Version Mobile</a></p>
+</body>
+</html>
