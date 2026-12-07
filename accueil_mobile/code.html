@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA STREET — Accueil (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#111315',
+        'on-surface': '#F3F1EA',
+        'surface-container': '#24282B',
+        'on-surface-container': '#F3F1EA',
+        'surface-container-high': '#2E3337',
+        'on-surface-variant': '#BCC2BC',
+        'primary': '#D7FF43',
+        'on-primary': '#111315',
+        'outline': '#596168',
+        'outline-variant': '#363B40',
+        'success': '#CBF235',
+        'on-success': '#171E00',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.02em', fontWeight: '800' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.02em', fontWeight: '800' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-sm-mobile': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="w-full px-lg h-[64px] flex items-center justify-between gap-sm">
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Ouvrir le menu de navigation" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm text-on-surface border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+      <a href="../accueil_mobile/code.html" class="font-headline text-headline-sm-mobile uppercase tracking-wider text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-xs shrink-0">
+        NOVA STREET
+      </a>
+      <a href="../panier_mobile/code.html" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-xs px-sm rounded-sm bg-surface-container border border-outline font-label text-label-md text-on-surface hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Accéder au panier">
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Panier</span>
+        <span id="cart-badge" class="hidden min-w-[20px] h-[20px] px-xs rounded-full bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center tabular-nums">0</span>
+      </a>
+    </div>
+    <!-- Compact Accessible Menu Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Menu principal mobile" class="hidden bg-surface-container border-t border-outline px-lg py-md flex flex-col gap-xs">
+      <a href="../accueil_mobile/code.html" aria-current="page" class="min-h-[44px] flex items-center justify-between px-md rounded-sm bg-surface text-primary border border-primary font-label text-label-lg">
+        <span>Accueil</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+      </a>
+      <a href="../catalogue_mobile/code.html" class="min-h-[44px] flex items-center justify-between px-md rounded-sm text-on-surface hover:bg-surface-container-high font-label text-label-lg">
+        <span>Collection</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="../panier_mobile/code.html" class="min-h-[44px] flex items-center justify-between px-md rounded-sm text-on-surface hover:bg-surface-container-high font-label text-label-lg">
+        <span>Panier</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Mobile Hero -->
+    <section aria-label="Présentation principale" class="relative w-full min-h-[440px] flex items-end border-b border-outline overflow-hidden">
+      <img src="../images/hero_urban_impact.jpg" alt="Silhouette streetwear NOVA STREET sur toit en béton — visuel conceptuel de démonstration" class="absolute inset-0 w-full h-full object-cover object-[center_20%] brightness-105 saturate-125 contrast-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/25" aria-hidden="true"></div>
+      <div class="relative z-10 w-full px-lg py-2xl flex flex-col items-start gap-md">
+        <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">
+          Prototype UI/UX — Visuel conceptuel
+        </span>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface uppercase tracking-wide text-balance">
+          NOVA STREET
+        </h1>
+        <p class="font-body text-body-lg text-on-surface text-pretty">
+          Vêtements et accessoires urbains — coupes structurées et matières techniques.
+        </p>
+        <a href="../catalogue_mobile/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span data-design-text-token="label-lg">Découvrir la collection</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Nouvelle collection -->
+    <section aria-labelledby="heading-new-collection" class="px-lg py-2xl">
+      <div class="flex flex-col gap-xs mb-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="heading-new-collection" class="font-headline text-headline-md-mobile text-on-surface uppercase">
+            Nouvelle collection
+          </h2>
+          <a href="../catalogue_mobile/code.html" class="min-h-[44px] inline-flex items-center gap-xs font-label text-label-md text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-xs">
+            <span>Tout voir</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <p class="font-label text-label-sm text-on-surface-variant">
+          Données fictives de démonstration (noms et prix non officiels).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-md items-stretch">
+        <a href="../fiche_produit_mobile/code.html" data-product-pick="Veste Technique Ripstop (démo)|240 €|240|../images/prod_jacket_olive.jpg|Veste utilitaire fictive de démonstration en toile ripstop déperlante." data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full bg-surface-container border border-outline rounded-md overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="aspect-[4/5] w-full bg-surface-container-high border-b border-outline overflow-hidden">
+            <img src="../images/prod_jacket_olive.jpg" alt="Veste Technique Ripstop (démo)" class="w-full h-full object-cover brightness-105 saturate-125 contrast-105">
+          </div>
+          <div class="p-md flex flex-col gap-xs flex-1 justify-between">
+            <h3 class="font-headline text-headline-sm-mobile text-on-surface" data-design-text-token="headline-sm-mobile">Veste Ripstop</h3>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-body text-body-lg text-on-surface tabular-nums font-medium">240 €</p>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../fiche_produit_mobile/code.html" data-product-pick="Hoodie Boxy Heavyweight (démo)|145 €|145|../images/prod_hoodie_charcoal.jpg|Sweat à capuche coupe boxy fictif de démonstration en molleton épais." data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full bg-surface-container border border-outline rounded-md overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="aspect-[4/5] w-full bg-surface-container-high border-b border-outline overflow-hidden">
+            <img src="../images/prod_hoodie_charcoal.jpg" alt="Hoodie Boxy Heavyweight (démo)" class="w-full h-full object-cover brightness-105 saturate-125 contrast-105">
+          </div>
+          <div class="p-md flex flex-col gap-xs flex-1 justify-between">
+            <h3 class="font-headline text-headline-sm-mobile text-on-surface" data-design-text-token="headline-sm-mobile">Hoodie Boxy</h3>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-body text-body-lg text-on-surface tabular-nums font-medium">145 €</p>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../fiche_produit_mobile/code.html" data-product-pick="Cargo Utilitarian Ardoise (démo)|175 €|175|../images/prod_cargo_slate.jpg|Pantalon cargo ample fictif de démonstration avec poches utilitaires." data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full bg-surface-container border border-outline rounded-md overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="aspect-[4/5] w-full bg-surface-container-high border-b border-outline overflow-hidden">
+            <img src="../images/prod_cargo_slate.jpg" alt="Cargo Utilitarian Ardoise (démo)" class="w-full h-full object-cover brightness-105 saturate-125 contrast-105">
+          </div>
+          <div class="p-md flex flex-col gap-xs flex-1 justify-between">
+            <h3 class="font-headline text-headline-sm-mobile text-on-surface" data-design-text-token="headline-sm-mobile">Cargo Ardoise</h3>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-body text-body-lg text-on-surface tabular-nums font-medium">175 €</p>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../fiche_produit_mobile/code.html" data-product-pick="T-Shirt Oversize Béton (démo)|65 €|65|../images/prod_tee_stone.jpg|T-shirt coupe oversize fictif de démonstration en coton épais." data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full bg-surface-container border border-outline rounded-md overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="aspect-[4/5] w-full bg-surface-container-high border-b border-outline overflow-hidden">
+            <img src="../images/prod_tee_stone.jpg" alt="T-Shirt Oversize Béton (démo)" class="w-full h-full object-cover brightness-105 saturate-125 contrast-105">
+          </div>
+          <div class="p-md flex flex-col gap-xs flex-1 justify-between">
+            <h3 class="font-headline text-headline-sm-mobile text-on-surface" data-design-text-token="headline-sm-mobile">Tee Béton</h3>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-body text-body-lg text-on-surface tabular-nums font-medium">65 €</p>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bloc présentation de marque -->
+    <section aria-labelledby="heading-brand-block" class="px-lg pb-2xl">
+      <div class="bg-surface-container border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="aspect-[4/3] w-full">
+          <img src="../images/brand_editorial_urban.jpg" alt="Architecture urbaine et silhouette streetwear — visuel conceptuel" class="w-full h-full object-cover brightness-105 saturate-125 contrast-105">
+        </div>
+        <div class="p-lg flex flex-col gap-md">
+          <h2 id="heading-brand-block" class="font-headline text-headline-md-mobile text-on-surface uppercase">
+            Architecture Urbaine
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Conçue autour de volumes précis, de textiles techniques et de contrastes nets, chaque pièce NOVA STREET s&#39;inscrit dans un vestiaire urbain contemporain.
+          </p>
+          <a href="../catalogue_mobile/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-surface text-on-surface border border-outline font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Découvrir la collection</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Footer -->
+  <footer class="bg-surface-container border-t border-outline mt-auto px-lg py-xl flex flex-col gap-lg">
+    <div class="flex flex-col gap-xs">
+      <span class="font-headline text-headline-sm-mobile uppercase tracking-wider text-on-surface">NOVA STREET</span>
+      <p class="font-body text-body-lg text-on-surface-variant">Vêtements et accessoires urbains</p>
+    </div>
+    <div class="flex flex-wrap gap-lg">
+      <a href="../accueil_mobile/code.html" class="font-body text-body-md text-on-surface-variant min-h-[44px] inline-flex items-center">Accueil</a>
+      <a href="../catalogue_mobile/code.html" class="font-body text-body-md text-on-surface-variant min-h-[44px] inline-flex items-center">Collection</a>
+      <a href="../panier_mobile/code.html" class="font-body text-body-md text-on-surface-variant min-h-[44px] inline-flex items-center">Panier</a>
+    </div>
+    <p class="font-label text-label-sm text-on-surface-variant">Prototype UI/UX — Données fictives et visuels conceptuels de démonstration</p>
+  </footer>
+
+  <script data-stitch-original-script="311f8407f96dc355===../images/prod_jacket_olive.jpg">
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          menuBtn.querySelector('.material-symbols-outlined').textContent = isOpen ? 'menu' : 'close';
+        });
+      }
+
+      function readState() {
+        try {
+          if (window.name && window.name.indexOf('NOVASTREET_STATE:') === 0) {
+            return JSON.parse(window.name.slice('NOVASTREET_STATE:'.length)) || {};
+          }
+        } catch (e) {}
+        return {};
+      }
+      function writeState(patch) {
+        try {
+          var s = readState();
+          for (var k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) s[k] = patch[k]; }
+          window.name = 'NOVASTREET_STATE:' + JSON.stringify(s);
+        } catch (e) {}
+      }
+
+      var cartItems = null;
+      try {
+        var raw = localStorage.getItem('novastreet_cart');
+        if (raw !== null) cartItems = JSON.parse(raw);
+      } catch (e) {}
+      if (cartItems === null) {
+        var st = readState();
+        if (Array.isArray(st.cart)) cartItems = st.cart;
+      }
+
+      if (Array.isArray(cartItems)) {
+        var count = cartItems.reduce(function (sum, item) { return sum + (item.qty || 1); }, 0);
+        var badge = document.getElementById('cart-badge');
+        if (badge && count > 0) {
+          badge.textContent = String(count);
+          badge.classList.remove('hidden');
+        }
+      }
+
+      document.querySelectorAll('[data-product-pick]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var parts = card.getAttribute('data-product-pick').split('|');
+          var rawImg = parts[3] || '../images/prod_jacket_olive.jpg';
+          var imgEl = card.querySelector('img');
+          var resolvedImg = (imgEl && (imgEl.currentSrc || imgEl.src)) ? (imgEl.currentSrc || imgEl.src) : rawImg;
+          var imgKey = rawImg.split('/').pop();
+          var selected = {
+            name: parts[0],
+            price: parts[1],
+            unitPrice: parseInt(parts[2], 10),
+            img: resolvedImg,
+            imgKey: imgKey,
+            desc: parts[4]
+          };
+          try {
+            localStorage.setItem('novastreet_selected_product', JSON.stringify(selected));
+          } catch (e) {}
+          writeState({ selectedProduct: selected });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

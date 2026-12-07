@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA STREET — Panier (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#111315',
+        'on-surface': '#F3F1EA',
+        'surface-container': '#24282B',
+        'on-surface-container': '#F3F1EA',
+        'surface-container-high': '#2E3337',
+        'on-surface-variant': '#BCC2BC',
+        'primary': '#D7FF43',
+        'on-primary': '#111315',
+        'outline': '#596168',
+        'outline-variant': '#363B40',
+        'success': '#CBF235',
+        'on-success': '#171E00',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['48px', { lineHeight: '56px', letterSpacing: '0.02em', fontWeight: '800' }],
+        'headline-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0.02em', fontWeight: '800' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-sm-mobile': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="w-full px-lg h-[64px] flex items-center justify-between gap-sm">
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Ouvrir le menu de navigation" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm text-on-surface border border-outline bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+      <a href="../accueil_mobile/code.html" class="font-headline text-headline-sm-mobile uppercase tracking-wider text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-xs shrink-0">
+        NOVA STREET
+      </a>
+      <a href="../panier_mobile/code.html" aria-current="page" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-xs px-sm rounded-sm bg-surface-container border border-primary font-label text-label-md text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Panier actif">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Panier</span>
+        <span id="cart-badge" class="hidden min-w-[20px] h-[20px] px-xs rounded-full bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center tabular-nums">0</span>
+      </a>
+    </div>
+    <nav id="mobile-nav-drawer" aria-label="Menu principal mobile" class="hidden bg-surface-container border-t border-outline px-lg py-md flex flex-col gap-xs">
+      <a href="../accueil_mobile/code.html" class="min-h-[44px] flex items-center justify-between px-md rounded-sm text-on-surface hover:bg-surface-container-high font-label text-label-lg">
+        <span>Accueil</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="../catalogue_mobile/code.html" class="min-h-[44px] flex items-center justify-between px-md rounded-sm text-on-surface hover:bg-surface-container-high font-label text-label-lg">
+        <span>Collection</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="../panier_mobile/code.html" aria-current="page" class="min-h-[44px] flex items-center justify-between px-md rounded-sm bg-surface text-primary border border-primary font-label text-label-lg">
+        <span>Panier</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full px-lg py-xl flex flex-col gap-xl">
+    <div class="flex flex-col gap-md pb-lg border-b border-outline">
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface uppercase">Mon panier</h1>
+      <p class="font-body text-body-lg text-on-surface-variant">
+        Prototype interactif — données fictives de démonstration, sans paiement réel.
+      </p>
+      <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="État du panier">
+        <button id="btn-state-filled" type="button" aria-pressed="true" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+          <span>Avec article</span>
+        </button>
+        <button id="btn-state-empty" type="button" aria-pressed="false" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-sm bg-surface-container text-on-surface border border-outline font-label text-label-md">
+          <span>Panier vide</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- State 1: Filled Cart -->
+    <section id="cart-filled-view" aria-label="Articles dans votre panier" class="flex flex-col gap-xl">
+      <div id="cart-items-list" class="flex flex-col gap-md"></div>
+
+      <aside aria-label="Récapitulatif" class="bg-surface-container border border-outline rounded-md p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md-mobile text-on-surface uppercase">Récapitulatif</h2>
+        <div class="flex flex-col gap-sm py-md border-y border-outline-variant">
+          <div class="flex items-baseline justify-between gap-sm">
+            <span class="font-body text-body-lg text-on-surface-variant">Sous-total</span>
+            <span id="cart-subtotal" class="font-body text-body-lg text-on-surface font-semibold tabular-nums">240 €</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-sm">
+            <span class="font-body text-body-lg text-on-surface-variant">Livraison (démo)</span>
+            <span class="font-body text-body-lg text-on-surface-variant">Non définie (prototype)</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-sm pt-sm border-t border-outline-variant">
+            <span class="font-label text-label-lg text-on-surface">Total</span>
+            <span id="cart-total" class="font-headline text-headline-sm-mobile text-primary tabular-nums">240 €</span>
+          </div>
+        </div>
+        <button id="btn-checkout-demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Passer commande</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+        <a href="../catalogue_mobile/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded bg-surface text-on-surface border border-outline font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Retour à la collection</span>
+        </a>
+        <p id="checkout-demo-note" class="hidden font-body text-body-lg text-primary" role="status">
+          Fin du parcours prototype — aucun paiement réel n&#39;est déclenché.
+        </p>
+      </aside>
+    </section>
+
+    <!-- State 2: Empty Cart -->
+    <section id="cart-empty-view" aria-label="Panier vide" class="hidden bg-surface-container border border-outline rounded-md p-xl text-center flex flex-col items-center justify-center gap-md">
+      <span class="material-symbols-outlined text-[40px] text-on-surface-variant" aria-hidden="true">shopping_bag</span>
+      <h2 class="font-headline text-headline-md-mobile text-on-surface uppercase">Votre panier est vide</h2>
+      <p class="font-body text-body-lg text-on-surface-variant">Aucun article sélectionné pour le moment.</p>
+      <a href="../catalogue_mobile/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Découvrir la collection</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Mobile Footer -->
+  <footer class="bg-surface-container border-t border-outline mt-auto px-lg py-xl flex flex-col gap-lg">
+    <div class="flex flex-col gap-xs">
+      <span class="font-headline text-headline-sm-mobile uppercase tracking-wider text-on-surface">NOVA STREET</span>
+      <p class="font-body text-body-lg text-on-surface-variant">Vêtements et accessoires urbains</p>
+    </div>
+    <div class="flex flex-wrap gap-lg">
+      <a href="../accueil_mobile/code.html" class="font-body text-body-md text-on-surface-variant min-h-[44px] inline-flex items-center">Accueil</a>
+      <a href="../catalogue_mobile/code.html" class="font-body text-body-md text-on-surface-variant min-h-[44px] inline-flex items-center">Collection</a>
+      <a href="../panier_mobile/code.html" class="font-body text-body-md text-on-surface-variant min-h-[44px] inline-flex items-center">Panier</a>
+    </div>
+    <p class="font-label text-label-sm text-on-surface-variant">Prototype UI/UX — Données fictives et visuels conceptuels de démonstration</p>
+  </footer>
+
+  <!-- Hidden image registry for reliable URL resolution across all 8 products -->
+  <div id="cart-image-registry" class="hidden" aria-hidden="true">
+    <img data-img-key="prod_jacket_olive.jpg" src="../images/prod_jacket_olive.jpg" alt>
+    <img data-img-key="prod_hoodie_charcoal.jpg" src="../images/prod_hoodie_charcoal.jpg" alt>
+    <img data-img-key="prod_cargo_slate.jpg" src="../images/prod_cargo_slate.jpg" alt>
+    <img data-img-key="prod_tee_stone.jpg" src="../images/prod_tee_stone.jpg" alt>
+    <img data-img-key="prod_vest_utility.jpg" src="../images/prod_vest_utility.jpg" alt>
+    <img data-img-key="prod_cap_nylon.jpg" src="../images/prod_cap_nylon.jpg" alt>
+    <img data-img-key="prod_jacket_detail.jpg" src="../images/prod_jacket_detail.jpg" alt>
+    <img data-img-key="prod_overshirt_urban.jpg" src="../images/prod_overshirt_urban.jpg" alt>
+  </div>
+
+  <script data-stitch-original-script="311f8407f96dc355===../images/prod_jacket_olive.jpg">
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          menuBtn.querySelector('.material-symbols-outlined').textContent = isOpen ? 'menu' : 'close';
+        });
+      }
+
+      function readState() {
+        try {
+          if (window.name && window.name.indexOf('NOVASTREET_STATE:') === 0) {
+            return JSON.parse(window.name.slice('NOVASTREET_STATE:'.length)) || {};
+          }
+        } catch (e) {}
+        return {};
+      }
+      function writeState(patch) {
+        try {
+          var s = readState();
+          for (var k in patch) { if (Object.prototype.hasOwnProperty.call(patch, k)) s[k] = patch[k]; }
+          window.name = 'NOVASTREET_STATE:' + JSON.stringify(s);
+        } catch (e) {}
+      }
+
+      var productImageMap = {
+        'veste': 'prod_jacket_olive.jpg',
+        'hoodie': 'prod_hoodie_charcoal.jpg',
+        'cargo': 'prod_cargo_slate.jpg',
+        't-shirt': 'prod_tee_stone.jpg',
+        'tee': 'prod_tee_stone.jpg',
+        'gilet': 'prod_vest_utility.jpg',
+        'casquette': 'prod_cap_nylon.jpg',
+        'parka': 'prod_jacket_detail.jpg',
+        'surchemise': 'prod_overshirt_urban.jpg'
+      };
+
+      function resolveCartImage(item) {
+        var registry = document.getElementById('cart-image-registry');
+        var fallbackEl = registry ? registry.querySelector('[data-img-key="prod_jacket_olive.jpg"]') : null;
+        var fallbackSrc = (fallbackEl && fallbackEl.src) ? fallbackEl.src : '../images/prod_jacket_olive.jpg';
+        if (!item) return fallbackSrc;
+
+        var key = item.imgKey || (item.img ? String(item.img).split('/').pop().split('?')[0] : '');
+        if (!key && item.name) {
+          var lower = item.name.toLowerCase();
+          for (var prefix in productImageMap) {
+            if (lower.indexOf(prefix) !== -1) {
+              key = productImageMap[prefix];
+              break;
+            }
+          }
+        }
+        if (key && registry) {
+          var match = registry.querySelector('[data-img-key="' + key + '"]');
+          if (match && match.src) return match.src;
+        }
+        return item.img || fallbackSrc;
+      }
+
+      var defaultDemoItems = [
+        {
+          id: 'veste-ripstop',
+          name: 'Veste Technique Ripstop (démo)',
+          variant: 'Taille M',
+          unitPrice: 240,
+          price: '240 €',
+          imgKey: 'prod_jacket_olive.jpg',
+          img: resolveCartImage({ imgKey: 'prod_jacket_olive.jpg' }),
+          qty: 1
+        }
+      ];
+
+      function getCart() {
+        try {
+          var raw = localStorage.getItem('novastreet_cart');
+          if (raw !== null) return JSON.parse(raw);
+        } catch (e) {}
+        var st = readState();
+        if (Array.isArray(st.cart)) return st.cart;
+        return null;
+      }
+
+      function saveCart(items) {
+        try {
+          localStorage.setItem('novastreet_cart', JSON.stringify(items));
+        } catch (e) {}
+        writeState({ cart: items });
+      }
+
+      var filledView = document.getElementById('cart-filled-view');
+      var emptyView = document.getElementById('cart-empty-view');
+      var listEl = document.getElementById('cart-items-list');
+      var subtotalEl = document.getElementById('cart-subtotal');
+      var totalEl = document.getElementById('cart-total');
+      var badge = document.getElementById('cart-badge');
+      var btnFilled = document.getElementById('btn-state-filled');
+      var btnEmpty = document.getElementById('btn-state-empty');
+      var checkoutBtn = document.getElementById('btn-checkout-demo');
+      var checkoutNote = document.getElementById('checkout-demo-note');
+
+      function setToggleUI(isFilled) {
+        var activeBtn = isFilled ? btnFilled : btnEmpty;
+        var inactiveBtn = isFilled ? btnEmpty : btnFilled;
+
+        [btnFilled, btnEmpty].forEach(function (b) {
+          var icon = b.querySelector('.material-symbols-outlined');
+          if (icon) icon.remove();
+        });
+
+        activeBtn.setAttribute('aria-pressed', 'true');
+        activeBtn.className = 'inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-xs rounded-sm bg-primary text-on-primary border border-primary font-label text-label-md';
+        var check = document.createElement('span');
+        check.className = 'material-symbols-outlined text-[16px]';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = 'check';
+        activeBtn.insertBefore(check, activeBtn.firstChild);
+
+        inactiveBtn.setAttribute('aria-pressed', 'false');
+        inactiveBtn.className = 'inline-flex items-center justify-center min-h-[44px] px-md py-xs rounded-sm bg-surface-container text-on-surface border border-outline font-label text-label-md';
+      }
+
+      function renderCart(items) {
+        if (!items || items.length === 0) {
+          filledView.classList.add('hidden');
+          emptyView.classList.remove('hidden');
+          if (badge) {
+            badge.textContent = '0';
+            badge.classList.add('hidden');
+          }
+          if (checkoutNote) checkoutNote.classList.add('hidden');
+          setToggleUI(false);
+          return;
+        }
+
+        filledView.classList.remove('hidden');
+        emptyView.classList.add('hidden');
+        setToggleUI(true);
+
+        var count = items.reduce(function (s, i) { return s + (i.qty || 1); }, 0);
+        var sum = items.reduce(function (s, i) { return s + ((i.unitPrice || 240) * (i.qty || 1)); }, 0);
+        if (subtotalEl) subtotalEl.textContent = sum + ' €';
+        if (totalEl) totalEl.textContent = sum + ' €';
+
+        if (badge && count > 0) {
+          badge.textContent = String(count);
+          badge.classList.remove('hidden');
+        }
+
+        listEl.innerHTML = '';
+        var fallbackSrc = resolveCartImage({ imgKey: 'prod_jacket_olive.jpg' });
+        items.forEach(function (item, idx) {
+          var imgSrc = resolveCartImage(item);
+          var card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'bg-surface-container border border-outline rounded-md p-md flex flex-col gap-md';
+
+          card.innerHTML =
+            '<div class="flex gap-md items-start">' +
+              '<div class="w-20 aspect-[4/5] shrink-0 bg-surface-container-high border border-outline rounded-sm overflow-hidden">' +
+                '<img src="' + imgSrc + '" alt="' + item.name + '" onerror="this.onerror=null;this.src=\'' + fallbackSrc.replace(/'/g, "\\'") + '\';" class="w-full h-full object-cover brightness-105 saturate-125 contrast-105" />' +
+              '</div>' +
+              '<div class="flex flex-col gap-xs min-w-0">' +
+                '<h2 class="font-headline text-headline-sm-mobile text-on-surface">' + item.name + '</h2>' +
+                '<p class="font-body text-body-lg text-on-surface-variant">' + item.variant + '</p>' +
+                '<p class="font-body text-body-lg text-on-surface tabular-nums font-medium">' + item.price + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">' +
+              '<div class="flex items-center gap-xs" role="group" aria-label="Quantité">' +
+                '<button type="button" data-qty-dec="' + idx + '" aria-label="Diminuer la quantité" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm bg-surface text-on-surface border border-outline">-</button>' +
+                '<span class="min-w-[28px] text-center font-label text-label-lg text-on-surface tabular-nums">' + (item.qty || 1) + '</span>' +
+                '<button type="button" data-qty-inc="' + idx + '" aria-label="Augmenter la quantité" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm bg-surface text-on-surface border border-outline">+</button>' +
+              '</div>' +
+              '<button type="button" data-remove="' + idx + '" class="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-sm bg-surface text-on-surface-variant border border-outline font-label text-label-md">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+                '<span>Retirer</span>' +
+              '</button>' +
+            '</div>';
+
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll('[data-qty-inc]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var i = parseInt(b.getAttribute('data-qty-inc'), 10);
+            items[i].qty = (items[i].qty || 1) + 1;
+            saveCart(items);
+            renderCart(items);
+          });
+        });
+
+        listEl.querySelectorAll('[data-qty-dec]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var i = parseInt(b.getAttribute('data-qty-dec'), 10);
+            if ((items[i].qty || 1) > 1) {
+              items[i].qty -= 1;
+            } else {
+              items.splice(i, 1);
+            }
+            saveCart(items);
+            renderCart(items);
+          });
+        });
+
+        listEl.querySelectorAll('[data-remove]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var i = parseInt(b.getAttribute('data-remove'), 10);
+            items.splice(i, 1);
+            saveCart(items);
+            renderCart(items);
+          });
+        });
+      }
+
+      var stored = getCart();
+      var initialItems = (stored !== null) ? stored : defaultDemoItems.slice();
+      renderCart(initialItems);
+
+      btnFilled.addEventListener('click', function () {
+        var current = getCart();
+        var next = (current && current.length > 0) ? current : defaultDemoItems.slice();
+        saveCart(next);
+        renderCart(next);
+      });
+
+      btnEmpty.addEventListener('click', function () {
+        saveCart([]);
+        renderCart([]);
+      });
+
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', function () {
+          if (checkoutNote) checkoutNote.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
